@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Mis tareas · GestorTareas{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <p class="eyebrow">Panel de control</p>
+    <h1>Tus tareas de hoy</h1>
+    <p class="subtitle">{{ pendientes|length }} pendiente(s) &middot; {{ completadas|length }} completada(s)</p>
+</section>
+
+<section class="task-section">
+    <h2 class="section-title"><i class="bi bi-hourglass-split"></i> Pendientes</h2>
+
+    {% if pendientes %}
+        <div class="task-list">
+            {% for tarea in pendientes %}
+            <div class="task-card priority-{{ tarea.prioridad|lower }}" id="tarea-{{ tarea.id }}">
+                <form class="complete-form" data-id="{{ tarea.id }}" data-titulo="{{ tarea.titulo }}">
+                    <button type="submit" class="check-btn" title="Marcar como completada">
+                        <i class="bi bi-circle"></i>
+                    </button>
+                </form>
+
+                <div class="task-info">
+                    <div class="task-top">
+                        <h3>{{ tarea.titulo }}</h3>
+                        <span class="badge-priority">{{ tarea.prioridad }}</span>
+                    </div>
+                    {% if tarea.descripcion %}
+                        <p class="task-desc">{{ tarea.descripcion }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="task-actions">
+                    <a href="{{ url_for('editar', tarea_id=tarea.id) }}" class="icon-btn" title="Editar">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <button type="button" class="icon-btn icon-btn-danger delete-trigger"
+                            data-id="{{ tarea.id }}" data-titulo="{{ tarea.titulo }}" title="Eliminar">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="bi bi-clipboard-check"></i>
+            <p>No tienes tareas pendientes. Crea una nueva para empezar.</p>
+        </div>
+    {% endif %}
+</section>
+
+{% if completadas %}
+<section class="task-section">
+    <h2 class="section-title"><i class="bi bi-check2-circle"></i> Completadas</h2>
+    <div class="task-list">
+        {% for tarea in completadas %}
+        <div class="task-card task-card-done" id="tarea-{{ tarea.id }}">
+            <div class="check-btn check-btn-done">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+
+            <div class="task-info">
+                <div class="task-top">
+                    <h3 class="text-done">{{ tarea.titulo }}</h3>
+                    <span class="badge-priority">{{ tarea.prioridad }}</span>
+                </div>
+                {% if tarea.descripcion %}
+                    <p class="task-desc text-done">{{ tarea.descripcion }}</p>
+                {% endif %}
+            </div>
+
+            <div class="task-actions">
+                <button type="button" class="icon-btn icon-btn-danger delete-trigger"
+                        data-id="{{ tarea.id }}" data-titulo="{{ tarea.titulo }}" title="Eliminar">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

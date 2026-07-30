@@ -1,0 +1,390 @@
+/* ============================================
+   GestorTareas — tokens de diseño
+   Paleta: navy profundo + ámbar de "sello aprobado"
+   Tipografía: Space Grotesk (display) / Inter (body)
+   ============================================ */
+
+:root {
+    --bg: #14162B;
+    --surface: #1F2242;
+    --surface-alt: #262A4F;
+    --border: #33375f;
+    --text: #EAEAF5;
+    --text-muted: #9AA0C3;
+    --accent: #F5A623;
+    --accent-dark: #C97F0E;
+    --success: #3DDC97;
+    --danger: #FF6B6B;
+    --baja: #5AC8FA;
+    --media: #F5A623;
+    --alta: #FF6B6B;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 166, 35, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(61, 220, 151, 0.06), transparent 45%);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: var(--font-display);
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+    background: rgba(20, 22, 43, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    color: var(--text) !important;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+}
+
+.navbar-brand span {
+    color: var(--accent);
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    border: none;
+    color: #1a1400;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-accent:hover {
+    background-color: #ffb84d;
+    transform: translateY(-1px);
+    color: #1a1400;
+}
+
+.btn-outline-light {
+    border-radius: 10px;
+}
+
+/* ---------- Layout ---------- */
+.app-main {
+    flex: 1;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+    max-width: 760px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.page-header h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.subtitle {
+    color: var(--text-muted);
+}
+
+/* ---------- Secciones de tareas ---------- */
+.task-section {
+    margin-top: 2.2rem;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--media);
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+}
+
+.task-card.priority-alta { border-left-color: var(--alta); }
+.task-card.priority-media { border-left-color: var(--media); }
+.task-card.priority-baja { border-left-color: var(--baja); }
+
+.task-card-done {
+    opacity: 0.6;
+}
+
+.check-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 0.1rem;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.check-btn:hover {
+    color: var(--success);
+    transform: scale(1.1);
+}
+
+.check-btn-done {
+    color: var(--success);
+    cursor: default;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.task-top h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 0;
+    word-break: break-word;
+}
+
+.text-done {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.badge-priority {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.15rem 0.6rem;
+    white-space: nowrap;
+}
+
+.task-desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin: 0.3rem 0 0;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    padding: 0.3rem;
+    border-radius: 8px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+    color: var(--text);
+    background: var(--surface-alt);
+}
+
+.icon-btn-danger:hover {
+    color: var(--danger);
+}
+
+/* ---------- Estado vacío ---------- */
+.empty-state {
+    text-align: center;
+    padding: 2.4rem 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 1.8rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Formularios ---------- */
+.form-section {
+    max-width: 520px;
+}
+
+.form-section h1 {
+    font-size: 1.7rem;
+    margin-bottom: 1.4rem;
+}
+
+.form-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--surface);
+    border-color: var(--accent);
+    color: var(--text);
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.2);
+}
+
+.form-control::placeholder {
+    color: #6c7099;
+}
+
+/* ---------- Modal: sello de tarea completada ---------- */
+.advice-modal-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    color: var(--text);
+}
+
+.advice-seal {
+    width: 64px;
+    height: 64px;
+    margin: 0.5rem auto 1rem;
+    border-radius: 50%;
+    background: rgba(61, 220, 151, 0.12);
+    border: 2px dashed var(--success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--success);
+    transform: rotate(-8deg);
+}
+
+.advice-task-title {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+}
+
+.advice-quote {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: var(--text);
+    padding: 0 0.5rem;
+}
+
+.modal-content {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(1);
+}
+
+/* ---------- 404 ---------- */
+.not-found {
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+.not-found-code {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0;
+    line-height: 1;
+}
+
+.not-found h1 {
+    font-size: 1.6rem;
+    margin: 0.5rem 0 0.3rem;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 1.2rem 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 576px) {
+    .app-main {
+        padding-top: 2rem;
+    }
+    .task-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+}

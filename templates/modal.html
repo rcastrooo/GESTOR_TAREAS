@@ -1,0 +1,36 @@
+<!-- Modal de consejo: se llena dinámicamente desde app.js al completar una tarea -->
+<div class="modal fade" id="adviceModal" tabindex="-1" aria-labelledby="adviceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content advice-modal-content">
+            <div class="modal-body text-center">
+                <div class="advice-seal">
+                    <i class="bi bi-patch-check-fill"></i>
+                </div>
+                <h5 class="advice-task-title" id="adviceTaskTitle">Tarea completada</h5>
+                <p class="advice-quote" id="adviceQuoteText">Cargando consejo...</p>
+                <button type="button" class="btn btn-accent mt-2" data-bs-dismiss="modal">Seguir trabajando</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de confirmación para eliminar -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Eliminar tarea</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                ¿Seguro que quieres eliminar <strong id="deleteTaskTitle"></strong>? Esta acción no se puede deshacer.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="deleteForm" method="POST" action="">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

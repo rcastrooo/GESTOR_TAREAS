@@ -1,0 +1,34 @@
+[
+    {
+        "id": "a80598fc-f175-4e78-8762-e62f41ebf89e",
+        "titulo": "Crear ventas",
+        "descripcion": "",
+        "prioridad": "Alta",
+        "completada": true,
+        "creada_en": "2026-07-29T21:59:40.212770"
+    },
+    {
+        "id": "888186d2-2d18-4ff1-94d3-9fd4b4939ce3",
+        "titulo": "Entrevistar",
+        "descripcion": "Aprendices Sena",
+        "prioridad": "Media",
+        "completada": true,
+        "creada_en": "2026-07-29T21:59:59.732926"
+    },
+    {
+        "id": "620c611b-755a-4769-b255-150c7c5de041",
+        "titulo": "Realizar informes",
+        "descripcion": "100",
+        "prioridad": "Baja",
+        "completada": true,
+        "creada_en": "2026-07-29T22:00:17.963478"
+    },
+    {
+        "id": "abb6ecb4-54a3-4506-9629-66a4e3b20ee8",
+        "titulo": "dfghj",
+        "descripcion": "dfghj",
+        "prioridad": "Media",
+        "completada": true,
+        "creada_en": "2026-07-29T22:17:50.525865"
+    }
+]
