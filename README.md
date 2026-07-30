@@ -49,7 +49,7 @@ GESTOR_TAREAS/
 
 1. **Clona el repositorio**
    ```bash
-   git clone https://github.com/<tu-usuario>/<tu-repo>.git
+   git clone https://github.com/rcastrooo/GESTOR_TAREAS
    cd GESTOR_TAREAS
    ```
 
